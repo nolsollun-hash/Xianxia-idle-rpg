@@ -1,0 +1,183 @@
+/* ======================= MARKET SYSTEM ======================= */
+.market-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.market-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.market-content {
+    min-height: 400px;
+}
+
+/* Shop Panels */
+.shop-panel {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.shop-header h3 {
+    margin: 0;
+}
+
+.shop-currency {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.currency-value {
+    color: var(--jade);
+    font-weight: bold;
+}
+
+.shop-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+/* Shop Items */
+.shop-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.shop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid #444;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.shop-item:hover:not(.disabled) {
+    border-color: var(--jade);
+    background: rgba(45, 212, 191, 0.1);
+}
+
+.shop-item.disabled {
+    opacity: 0.5;
+}
+
+.shop-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.shop-item-info .item-name {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.shop-item-info .item-cost {
+    font-size: 0.85rem;
+    color: var(--jade);
+}
+
+.shop-item-info .item-req {
+    font-size: 0.75rem;
+    color: var(--crimson);
+}
+
+.shop-item-info .item-grade {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Myriad Market */
+.myriad-item {
+    border-width: 2px;
+}
+
+.refresh-btn {
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+/* Black Market */
+.black-market.locked {
+    opacity: 0.7;
+}
+
+.locked-message {
+    text-align: center;
+    padding: 2rem;
+}
+
+.locked-message p {
+    margin: 0.5rem 0;
+    color: #666;
+}
+
+.forbidden-text {
+    color: #e74c3c;
+}
+
+.black-item {
+    border-color: #611;
+    background: rgba(60, 10, 10, 0.3);
+}
+
+.black-item:hover:not(.disabled) {
+    border-color: var(--crimson);
+    background: rgba(100, 20, 20, 0.4);
+}
+
+.black-item .item-name.forbidden {
+    color: var(--crimson);
+}
+
+.karma-warning {
+    font-size: 0.75rem;
+    color: #e74c3c;
+}
+
+.karma-display {
+    color: var(--crimson);
+}
+
+/* Player Stall */
+.player-stall .earnings {
+    color: var(--gold);
+}
+
+.stall-items {
+    margin-top: 1rem;
+}
+
+.stall-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.empty-stall {
+    text-align: center;
+    color: #666;
+    padding: 1rem;
+}

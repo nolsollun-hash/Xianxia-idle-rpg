@@ -1,0 +1,175 @@
+/* ======================= COMBAT SYSTEM ======================= */
+.combat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.combat-stage {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+}
+
+.combat-stage.domain-active {
+    animation: domain-pulse 1s infinite;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+}
+
+@keyframes domain-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 50px rgba(168, 85, 247, 0.6);
+    }
+}
+
+.combatant {
+    padding: 1rem;
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 12px;
+}
+
+.combatant h4 {
+    margin-bottom: 0.8rem;
+    text-align: center;
+}
+
+.combatant p {
+    font-size: 0.8rem;
+    margin-bottom: 0.2rem;
+}
+
+.bar-container {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    height: 16px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.hp-bar {
+    background: linear-gradient(90deg, #16a34a 0%, #65a30d 100%);
+}
+
+.qi-bar {
+    background: linear-gradient(90deg, var(--jade) 0%, #06b6d4 100%);
+}
+
+.sp-bar {
+    background: linear-gradient(90deg, #9333ea 0%, #ec4899 100%);
+}
+
+.vs-badge {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--crimson);
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.8rem 1.2rem;
+    border-radius: 50%;
+    border: 2px solid var(--crimson);
+}
+
+.combat-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.stance-selector,
+.sutra-config {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.stance-selector h5,
+.sutra-config h5 {
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+.stance-btns {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.stance-btn {
+    flex: 1;
+    padding: 0.6rem;
+    font-size: 0.85rem;
+}
+
+.stance-btn.active {
+    background: var(--jade);
+    color: #111;
+}
+
+.sutra-slots {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.sutra-slot {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 0.8rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sutra-slot:hover {
+    border-color: var(--mystic-purple);
+}
+
+.combat-log {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    padding: 1rem;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+}
+
+.combat-log p {
+    margin-bottom: 0.3rem;
+    padding: 0.3rem;
+}
+
+.log-player {
+    color: var(--jade);
+}
+
+.log-enemy {
+    color: var(--crimson);
+}
+
+.log-critical {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.actions {
+    text-align: center;
+}
+
+.actions button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}

@@ -1,0 +1,66 @@
+/* ======================= BASE / VARIABLES ======================= */
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --text-color: #e2e8f0;
+    --text-muted: #94a3b8;
+    --gold: #ffd700;
+    --jade: #2dd4bf;
+    --crimson: #dc2626;
+    --sky: #38bdf8;
+    --mystic-purple: #a855f7;
+    --border-glow: rgba(45, 212, 191, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    background-attachment: fixed;
+    color: var(--text-color);
+    font-family: 'Noto Sans SC', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+    border: 1px solid var(--jade);
+    color: var(--jade);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--jade);
+    color: #111;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(45, 212, 191, 0.4);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+h3 {
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+h4 {
+    color: var(--jade);
+    margin-bottom: 0.5rem;
+}
+
+.hidden {
+    display: none !important;
+}

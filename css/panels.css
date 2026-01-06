@@ -1,0 +1,325 @@
+/* ======================= PANELS & CARDS ======================= */
+#tab-content {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid var(--border-glow);
+    border-radius: 16px;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1;
+    min-height: 600px;
+}
+
+/* Home & World Containers */
+.home-container,
+.world-container,
+.sect-container,
+.market-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sub-tab-content {
+    min-height: 400px;
+}
+
+/* Cultivation Panel */
+.cultivation-panel {
+    text-align: center;
+    padding: 2rem;
+}
+
+.realm-info {
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.progress-container {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    height: 20px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    border: 1px solid #333;
+}
+
+.progress-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.qi-fill {
+    background: linear-gradient(90deg, var(--jade) 0%, var(--mystic-purple) 100%);
+}
+
+.qi-info {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.breakthrough-btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.heart-demon-warning {
+    color: var(--crimson);
+    margin-top: 1rem;
+}
+
+/* Spiritual Panel */
+.spiritual-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.spiritual-panel section {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1.2rem;
+    border-radius: 12px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+}
+
+.stat-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.8rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--jade);
+}
+
+.karma-bad {
+    color: var(--crimson);
+}
+
+/* Toxicity Section */
+.toxicity-bar-container {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    height: 16px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.toxicity-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #059669 0%, #dc2626 100%);
+    transition: width 0.3s;
+}
+
+.toxicity-text {
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+}
+
+/* Elements Grid */
+.elements-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.element-bar {
+    display: grid;
+    grid-template-columns: 30px 60px 1fr 50px;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.elem-icon {
+    font-size: 1.2rem;
+}
+
+.elem-name {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.elem-progress {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 6px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.elem-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.elem-fill.metal {
+    background: #94a3b8;
+}
+
+.elem-fill.wood {
+    background: #22c55e;
+}
+
+.elem-fill.water {
+    background: #3b82f6;
+}
+
+.elem-fill.fire {
+    background: #ef4444;
+}
+
+.elem-fill.earth {
+    background: #ca8a04;
+}
+
+.elem-value {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+/* Tech Cards */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.tech-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tech-card.unlocked {
+    border-color: var(--jade);
+    background: rgba(45, 212, 191, 0.1);
+}
+
+.tech-info h4 {
+    margin-bottom: 0.3rem;
+}
+
+.tech-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.tech-info .cost {
+    color: var(--gold);
+    margin-top: 0.3rem;
+}
+
+/* Zone Cards */
+.zones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.zone-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.zone-card.locked {
+    opacity: 0.5;
+}
+
+.zone-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.zone-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.zone-card .req {
+    color: var(--crimson);
+}
+
+.zone-card button {
+    margin-top: 0.8rem;
+    width: 100%;
+}
+
+/* Secret Grotto */
+.secret-grotto {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.3) 0%, rgba(45, 212, 191, 0.1) 100%);
+    border: 2px solid var(--mystic-purple);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+    }
+}
+
+/* Tribulation Screen */
+.tribulation-screen {
+    text-align: center;
+    padding: 3rem;
+}
+
+.tribulation-screen h2 {
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    animation: lightning-flash 0.5s infinite;
+}
+
+@keyframes lightning-flash {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.tribulation-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}

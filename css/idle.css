@@ -1,0 +1,376 @@
+/* ======================= IDLE MODE SYSTEM ======================= */
+.idle-section {
+    margin-top: 1rem;
+}
+
+.idle-toggles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+
+.idle-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #333;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.idle-btn:hover {
+    border-color: var(--jade);
+    transform: none;
+    box-shadow: none;
+}
+
+.idle-btn.active {
+    border-color: var(--gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.idle-icon {
+    font-size: 1.5rem;
+}
+
+.idle-name {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--text-color);
+    text-align: center;
+}
+
+.idle-desc {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.idle-warning {
+    font-size: 0.7rem;
+    color: #e74c3c;
+    min-height: 1rem;
+}
+
+.idle-info {
+    font-size: 0.65rem;
+    color: var(--jade);
+    min-height: 1rem;
+}
+
+/* Mode-specific colors */
+.idle-btn.cultivation.active {
+    border-color: var(--mystic-purple);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(168, 85, 247, 0.05) 100%);
+}
+
+.idle-btn.adventure.active {
+    border-color: #2ecc71;
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2) 0%, rgba(46, 204, 113, 0.05) 100%);
+}
+
+.idle-btn.refinement.active {
+    border-color: var(--sky);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(56, 189, 248, 0.05) 100%);
+}
+
+/* ======================= ADVENTURE LOG ======================= */
+.adventure-log {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 350px;
+    max-height: 180px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.adventure-log .log-header {
+    background: linear-gradient(90deg, rgba(45, 212, 191, 0.2) 0%, rgba(168, 85, 247, 0.1) 100%);
+    padding: 0.6rem 1rem;
+    font-weight: bold;
+    color: var(--jade);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+
+.log-entries {
+    max-height: 130px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.75rem;
+}
+
+.log-entry {
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #aaa;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-time {
+    color: var(--jade);
+    margin-right: 0.5rem;
+}
+
+/* ======================= LIFE-BOUND ARTIFACT ======================= */
+.lifebound-section {
+    margin-top: 1rem;
+}
+
+.lifebound-quest {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+}
+
+.quest-available {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.lifebound-quest-btn {
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, var(--gold) 0%, #e6a700 100%);
+    border: none;
+    border-radius: 8px;
+    color: #111;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.lifebound-quest-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+}
+
+.lifebound-empty {
+    text-align: center;
+    color: #666;
+    padding: 1.5rem;
+}
+
+.lifebound-hint {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.lifebound-item {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+    border: 2px solid var(--jade);
+    border-radius: 12px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.lifebound-item.tier-1 {
+    border-color: #888;
+}
+
+.lifebound-item.tier-2 {
+    border-color: #2ecc71;
+}
+
+.lifebound-item.tier-3 {
+    border-color: #3498db;
+}
+
+.lifebound-item.tier-4 {
+    border-color: #9b59b6;
+}
+
+.lifebound-item.tier-5 {
+    border-color: #f1c40f;
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+}
+
+.lifebound-item.tier-6,
+.lifebound-item.tier-7,
+.lifebound-item.tier-8,
+.lifebound-item.tier-9 {
+    border-color: #e74c3c;
+    box-shadow: 0 0 25px rgba(231, 76, 60, 0.4);
+    animation: tierGlow 2s infinite alternate;
+}
+
+@keyframes tierGlow {
+    from {
+        box-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 35px rgba(231, 76, 60, 0.6);
+    }
+}
+
+.lifebound-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.lifebound-icon {
+    font-size: 2rem;
+}
+
+.lifebound-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--gold);
+    flex: 1;
+}
+
+.lifebound-tier {
+    background: rgba(255, 215, 0, 0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lifebound-focus {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.lifebound-xp-bar {
+    position: relative;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.xp-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--jade) 0%, var(--mystic-purple) 100%);
+    transition: width 0.3s ease;
+}
+
+.xp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.75rem;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.lifebound-stats {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.lifebound-stats span {
+    color: var(--jade);
+    font-size: 0.9rem;
+}
+
+.lifebound-abilities {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.lifebound-abilities .ability {
+    font-size: 0.8rem;
+    color: var(--sky);
+}
+
+.absorbed-elements {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.absorbed-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.absorbed-elem {
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.absorbed-elem.fire {
+    background: rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+}
+
+.absorbed-elem.water {
+    background: rgba(52, 152, 219, 0.3);
+    color: #3498db;
+}
+
+.absorbed-elem.earth {
+    background: rgba(183, 149, 11, 0.3);
+    color: #f1c40f;
+}
+
+.absorbed-elem.metal {
+    background: rgba(149, 165, 166, 0.3);
+    color: #bdc3c7;
+}
+
+.absorbed-elem.wood {
+    background: rgba(39, 174, 96, 0.3);
+    color: #27ae60;
+}
+
+.feed-artifact-btn {
+    padding: 0.7rem 1.2rem;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.3) 0%, rgba(102, 126, 234, 0.3) 100%);
+    border: 1px solid var(--mystic-purple);
+    border-radius: 8px;
+    color: var(--mystic-purple);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    align-self: flex-start;
+}
+
+.feed-artifact-btn:hover {
+    background: var(--mystic-purple);
+    color: #111;
+}

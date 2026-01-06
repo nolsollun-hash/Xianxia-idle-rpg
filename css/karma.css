@@ -1,0 +1,387 @@
+/* ======================= KARMA SYSTEM ======================= */
+
+/* Karma Container */
+.karma-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Karma Orb */
+.karma-orb {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #444;
+}
+
+.karma-inner {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    animation: karma-pulse 2s infinite;
+}
+
+@keyframes karma-pulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Karma Aura Effects */
+.karma-aura {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    animation: aura-glow 2s infinite;
+}
+
+.karma-aura.golden {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+.karma-aura.demonic {
+    background: radial-gradient(circle, rgba(139, 0, 0, 0.4) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+    animation: demonic-flicker 0.5s infinite;
+}
+
+@keyframes aura-glow {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes demonic-flicker {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+}
+
+/* Karma Info */
+.karma-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.karma-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.karma-bar {
+    height: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.karma-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.karma-marker {
+    position: absolute;
+    top: -2px;
+    width: 4px;
+    height: 14px;
+    background: white;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px white;
+}
+
+.karma-value {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.karmic-debt-warning {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 0.75rem;
+    color: #e74c3c;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Tier-specific container effects */
+.karma-archfiend,
+.karma-demon {
+    border: 1px solid #660000;
+    box-shadow: inset 0 0 20px rgba(100, 0, 0, 0.3);
+}
+
+.karma-sage,
+.karma-saint {
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.1);
+}
+
+/* Karmic Event Modal */
+.karmic-event-modal {
+    padding: 1.5rem;
+    max-width: 500px;
+    text-align: center;
+}
+
+.karmic-event-modal h2 {
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.event-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.karmic-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.karmic-choice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid #555;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.karmic-choice:hover {
+    background: rgba(45, 212, 191, 0.1);
+    border-color: var(--jade);
+    transform: translateX(5px);
+}
+
+.choice-text {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.choice-karma {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Qi Deviation Warning */
+.qi-deviation-warning {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.3) 0%, rgba(60, 0, 0, 0.3) 100%);
+    border: 2px solid #8b0000;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    animation: deviation-pulse 1s infinite;
+}
+
+@keyframes deviation-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(139, 0, 0, 0.6);
+    }
+}
+
+.qi-deviation-warning h4 {
+    color: #ff4444;
+    margin-bottom: 0.5rem;
+}
+
+.qi-deviation-warning p {
+    color: #cc6666;
+    font-size: 0.9rem;
+}
+
+/* Repentance Section */
+.repentance-section {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.repentance-section h4 {
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.wash-karma-btn {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.wash-karma-btn:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+/* Rogue Sect Option */
+.rogue-sect-option {
+    background: linear-gradient(135deg, rgba(100, 0, 0, 0.3) 0%, rgba(50, 0, 50, 0.3) 100%);
+    border: 2px solid #660066;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.rogue-sect-option h4 {
+    color: #cc66cc;
+    margin-bottom: 0.5rem;
+}
+
+.rogue-sect-btn {
+    background: linear-gradient(135deg, #660066 0%, #330033 100%);
+    border: none;
+    color: white;
+}
+
+/* Heavenly Sentinel Warning */
+.sentinel-warning {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.9) 0%, rgba(255, 165, 0, 0.9) 100%);
+    color: #111;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-weight: bold;
+    z-index: 300;
+    animation: sentinel-flash 0.5s infinite;
+}
+
+@keyframes sentinel-flash {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Blood Arts Section */
+.blood-arts-section {
+    background: linear-gradient(135deg, rgba(80, 0, 0, 0.3) 0%, rgba(40, 0, 40, 0.3) 100%);
+    border: 1px solid #660000;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.blood-arts-section h4 {
+    color: #cc0000;
+    margin-bottom: 0.8rem;
+}
+
+.blood-art-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #440000;
+    border-radius: 8px;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.blood-art-info {
+    flex: 1;
+}
+
+.blood-art-info strong {
+    color: #ff4444;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.blood-art-info p {
+    font-size: 0.8rem;
+    color: #aa6666;
+}
+
+.blood-art-cost {
+    font-size: 0.75rem;
+    color: #ff6666;
+}
+
+.learn-blood-art-btn {
+    background: linear-gradient(135deg, #660000 0%, #330000 100%);
+    border: 1px solid #880000;
+    color: #ffaaaa;
+    padding: 0.5rem 1rem;
+}
+
+.learn-blood-art-btn:hover {
+    background: #880000;
+}
+
+.learn-blood-art-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Dao: Idle Ascension</title>
+
+    <!-- Modular CSS Files -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/panels.css">
+    <link rel="stylesheet" href="css/combat.css">
+    <link rel="stylesheet" href="css/alchemy.css">
+    <link rel="stylesheet" href="css/inventory.css">
+    <link rel="stylesheet" href="css/market.css">
+    <link rel="stylesheet" href="css/sect.css">
+    <link rel="stylesheet" href="css/idle.css">
+    <link rel="stylesheet" href="css/karma.css">
+    <link rel="stylesheet" href="css/modal.css">
+</head>
+
+<body class="living-scroll">
+    <div id="game-container">
+        <!-- Header: Stats & Info -->
+        <header id="game-header" class="game-header">
+            <div class="player-identity">
+                <h1>Eternal Dao</h1>
+                <p class="realm"><span id="player-realm">Qi Refining</span> Stage <span id="player-stage">1</span></p>
+            </div>
+            <div class="vital-stats">
+                <div class="stat-box">
+                    <span class="value" id="qi-display">0</span>
+                    <span class="label">Qi</span>
+                </div>
+                <div class="stat-box">
+                    <span class="value" id="qi-per-sec">1.0</span>
+                    <span class="label">Qi/sec</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="game-main" class="game-main">
+            <!-- Meditation Visuals -->
+            <section id="meditation-area">
+                <div id="character-visual">
+                    <div class="qi-orbit"></div>
+                </div>
+                <div id="environment-visual"></div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="game-nav">
+                <button class="nav-btn active" data-tab="home">🏠 Home</button>
+                <button class="nav-btn" data-tab="world">🌍 World</button>
+                <button class="nav-btn" data-tab="sect">🏛️ Sect</button>
+                <button class="nav-btn" data-tab="market">🏪 Market</button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div id="tab-content">
+                <!-- Tab contents will be injected here -->
+            </div>
+        </main>
+
+        <!-- Adventure Log Panel -->
+        <div id="adventure-log" class="adventure-log">
+            <div class="log-header">📜 Adventure Log</div>
+            <div class="log-entries" id="log-entries"></div>
+        </div>
+
+        <!-- Modals and Overlays -->
+        <div id="modal-container" class="hidden">
+            <div id="modal-content"></div>
+        </div>
+
+        <!-- Inventory Toggle -->
+        <div id="inventory-toggle" onclick="toggleInventory()">
+            <span>📦</span>
+            <span id="inv-count">0/50</span>
+        </div>
+
+        <!-- Inventory Panel -->
+        <div id="inventory-panel" class="hidden">
+            <div class="inv-header">
+                <h3>🌀 Spatial Ring</h3>
+                <button class="inv-close" onclick="toggleInventory()">✕</button>
+            </div>
+            <div class="inv-body">
+                <div class="inv-left">
+                    <div class="equip-grid">
+                        <div class="equip-slot" data-slot="head">Head</div>
+                        <div class="equip-slot" data-slot="weapon">Weapon</div>
+                        <div class="equip-slot" data-slot="body">Body</div>
+                        <div class="equip-slot" data-slot="accessory1">Acc 1</div>
+                        <div class="equip-slot" data-slot="boots">Boots</div>
+                        <div class="equip-slot" data-slot="accessory2">Acc 2</div>
+                    </div>
+                    <div class="spirit-vault">
+                        <h5>💎 Spirit Stone Vault</h5>
+                        <div id="stone-display"></div>
+                        <button onclick="compressStones()">Compress 100→1</button>
+                    </div>
+                </div>
+                <div class="inv-right">
+                    <nav class="inv-tabs">
+                        <button class="inv-tab active" data-cat="resources">Resources</button>
+                        <button class="inv-tab" data-cat="elixirs">Elixirs</button>
+                        <button class="inv-tab" data-cat="equipment">Equipment</button>
+                        <button class="inv-tab" data-cat="manuals">Manuals</button>
+                        <button class="inv-tab" data-cat="misc">Misc</button>
+                    </nav>
+                    <div class="inv-grid" id="inv-grid"></div>
+                    <div class="inv-actions">
+                        <input type="text" id="inv-search" placeholder="Search..." oninput="filterInventory()">
+                        <button onclick="sortInventory()">Sort</button>
+                        <button onclick="toggleAutoSell()">Auto: <span id="auto-sell-status">OFF</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="nurture-section">
+                <h4>🌱 Nurturing Slot</h4>
+                <div id="nurture-item">Empty - Place item to nurture</div>
+            </div>
+        </div>
+
+        <!-- Item Detail Popup -->
+        <div id="item-popup" class="hidden">
+            <div id="item-popup-content"></div>
+        </div>
+    </div>
+
+    <!-- Modular JavaScript Files (Order matters!) -->
+    <script src="js/state.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/alchemy.js"></script>
+    <script src="js/crafting.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/sect.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/idle.js"></script>
+    <script src="js/karma.js"></script>
+    <script src="js/lifebound.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/core.js"></script>
+</body>
+
+</html>
